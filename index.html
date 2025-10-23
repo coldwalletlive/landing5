@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>NIC - قسم التداول والاستثمارات | باقات استثمارية متميزة</title>
+    <style>
+        /* ألوان مأخوذة لتتناسب مع شعار NIC */
+        :root{
+            --nic-maroon: #8b2740; /* لون بورجوندي/مارون للشعار */
+            --nic-dark: #5b5b5b;    /* رمادي داكن للنص */
+            --nic-light: #f7f7f8;   /* خلفية فاتحة */
+            --nic-accent: #b04b60;  /* تدرج فاتح للمساعدة */
+            --nic-white: #ffffff;
+            --card-shadow: rgba(0,0,0,0.06);
+            --nic-gold: #d4af37; /* لون ذهبي للتميز */
+        }
+
+        *{box-sizing:border-box;margin:0;padding:0}
+        html,body{height:100%}
+        body{
+            font-family: "Noto Kufi Arabic", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+            background:var(--nic-light);
+            color:var(--nic-dark);
+            line-height:1.6;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        .container{width:90%;max-width:1200px;margin:0 auto;padding:20px}
+
+        /* Header */
+        header{
+            background:var(--nic-white);
+            box-shadow: 0 4px 14px var(--card-shadow);
+            position:sticky; top:0; z-index:1000;
+        }
+        .header-content{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px}
+        .logo-wrap{display:flex;align-items:center;gap:12px}
+        .logo-img{height:58px; width:auto; display:block}
+        .logo-text{font-weight:700;color:var(--nic-dark);letter-spacing:0.6px}
+        nav ul{display:flex;gap:18px;list-style:none}
+        nav a{text-decoration:none;color:var(--nic-dark);font-weight:600;transition:color .18s}
+        nav a:hover{color:var(--nic-maroon)}
+
+        /* Hero */
+        .hero{
+            background: linear-gradient(135deg, rgba(139,39,64,0.95), rgba(176,75,96,0.92)), url('https://kuwaittimes.com/uploads/imported_images/uploads/2022/02/nic-logo-pdf13.jpg') center/cover;
+            color:var(--nic-white);
+            padding:64px 0;
+            border-radius:10px;
+            margin:22px 0;
+            box-shadow: 0 8px 30px rgba(139,39,64,0.08);
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            border-radius: 10px;
+        }
+        .hero .inner{display:flex;gap:30px;align-items:center;justify-content:space-between;flex-wrap:wrap;position: relative; z-index: 1;}
+        .hero-left{flex:1;min-width:280px}
+        .hero h1{font-size:2.4rem;margin-bottom:10px;text-shadow: 1px 1px 3px rgba(0,0,0,0.3);}
+        .hero p{font-size:1.05rem;opacity:0.95;max-width:720px;text-shadow: 1px 1px 2px rgba(0,0,0,0.3);}
+        .cta{
+            display:inline-block;margin-top:18px;background:var(--nic-white);color:var(--nic-maroon);
+            padding:12px 22px;border-radius:8px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        .cta:hover{
+            background: var(--nic-gold);
+            color: var(--nic-white);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        .hero-right{min-width:240px;flex:0 0 320px;text-align:center}
+
+        /* Sections */
+        .section{padding:52px 0}
+        .section-title{text-align:center;color:var(--nic-maroon);font-size:1.8rem;margin-bottom:28px;font-weight:800;position: relative;}
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--nic-maroon);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .about{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+        .about .text{flex:1;min-width:260px}
+        .about .visual{flex:1;min-width:260px}
+        .about .visual .box{height:260px;border-radius:10px;background:linear-gradient(180deg, #fff, #fbfbfb);display:flex;align-items:center;justify-content:center;color:var(--nic-dark);box-shadow:0 8px 24px rgba(0,0,0,0.04);overflow: hidden;}
+
+        /* Services grid */
+        .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+        .card{background:var(--nic-white);padding:20px;border-radius:10px;box-shadow:0 8px 18px var(--card-shadow);transition:transform .22s, box-shadow .3s ease;position: relative;}
+        .card:hover{transform:translateY(-6px);box-shadow: 0 12px 25px rgba(0,0,0,0.1);}
+        .card h3{color:var(--nic-maroon);margin-bottom:8px}
+        .card p{color:var(--nic-dark);font-size:.98rem}
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--nic-maroon);
+        }
+
+        /* Packages */
+        .packages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;margin-top: 30px;}
+        .package-card {
+            background: var(--nic-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .package-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+        .package-header{background:var(--nic-maroon);color:var(--nic-white);padding:18px;text-align:center;position: relative;}
+        .package-popular {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--nic-gold);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 0 0 8px 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .package-body{padding:25px}
+        .package-price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 15px 0;
+            color: var(--nic-maroon);
+        }
+        .package-features {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        .package-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+            padding-right: 25px;
+        }
+        .package-features li:before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--nic-maroon);
+            font-weight: bold;
+        }
+        .package-cta {
+            display: block;
+            text-align: center;
+            background: var(--nic-maroon);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        .package-cta:hover {
+            background: var(--nic-accent);
+            transform: translateY(-2px);
+        }
+
+        /* Form */
+        .form-container{max-width:680px;margin:0 auto;background:var(--nic-white);padding:26px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.06)}
+        .form-title{color:var(--nic-maroon);text-align:center;margin-bottom:14px;font-weight:800}
+        .form-group{margin-bottom:12px}
+        label{display:block;margin-bottom:6px;font-weight:600;color:var(--nic-dark)}
+        .form-control{width:100%;padding:12px;border-radius:8px;border:1px solid #e6e6e6;font-size:1rem;transition: border 0.3s ease;}
+        .form-control:focus {
+            border-color: var(--nic-maroon);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(139,39,64,0.2);
+        }
+        .submit{background:var(--nic-maroon);color:var(--nic-white);padding:12px;border-radius:8px;border:none;font-weight:700;cursor:pointer;width:100%;transition: all 0.3s ease;}
+        .submit:hover {
+            background: var(--nic-accent);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer{margin-top:30px;background:transparent;padding:36px 0}
+        .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+        .footer h4{color:var(--nic-maroon);margin-bottom:10px}
+        .muted{color:#7b7b7b;font-size:.95rem}
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, var(--nic-maroon), var(--nic-accent));
+            color: white;
+            padding: 60px 0;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .stat-item h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        .stat-item p {
+            opacity: 0.9;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .testimonial-card {
+            background: var(--nic-white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 8px 18px var(--card-shadow);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .testimonial-card:before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--nic-maroon);
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            line-height: 1;
+        }
+        .testimonial-text {
+            margin-bottom: 15px;
+            font-style: italic;
+            flex-grow: 1;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+        }
+        .testimonial-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 15px;
+            border: 2px solid var(--nic-maroon);
+        }
+        .testimonial-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .testimonial-name {
+            font-weight: 700;
+            color: var(--nic-maroon);
+        }
+        .testimonial-role {
+            font-size: 0.85rem;
+            color: #7b7b7b;
+        }
+
+        /* Responsive */
+        @media (max-width:800px){
+            .hero h1{font-size:1.7rem}
+            .hero p{font-size:.98rem}
+            .header-content{flex-direction:column;align-items:flex-start;gap:10px}
+            nav ul{flex-wrap:wrap;gap:10px}
+            .package-price {
+                font-size: 1.8rem;
+            }
+            .hero-right {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-wrap">
+                    <!-- استخدام الشعار المطلوب -->
+                    <img src="https://kuwaittimes.com/uploads/imported_images/uploads/2022/02/nic-logo-pdf13.jpg" alt="NIC Logo" class="logo-img" />
+                    <div class="logo-text">شركة الاستثمارات الوطنية — قسم التداول والاستثمارات</div>
+                </div>
+
+                <nav aria-label="القائمة الرئيسية">
+                    <ul>
+                        <li><a href="#about">عن القسم</a></li>
+                        <li><a href="#services">خدمات التداول</a></li>
+                        <li><a href="#why-us">لماذا NIC</a></li>
+                        <li><a href="#packages">باقاتنا</a></li>
+                        <li><a href="#register">سجّل الآن</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="container inner">
+            <div class="hero-left">
+                <h1 id="hero-title">التداول والاستثمار بثقة مع NIC</h1>
+                <p>نقدم حلول تداول واستثمار متكاملة ومُدارة، مع تقنيات تنفيذ متقدمة وفريق خبراء محلي ودولي لدعم قراراتك الاستثمارية.</p>
+                <a class="cta" href="#packages">اكتشف باقاتنا</a>
+            </div>
+            <!-- تم إزالة مربع "خدمات مميزة" كما طلب العميل -->
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>+15,000</h3>
+                    <p>عميل حول العالم</p>
+                </div>
+                <div class="stat-item">
+                    <h3>+$2B</h3>
+                    <p>أصول مُدارة</p>
+                </div>
+                <div class="stat-item">
+                    <h3>98%</h3>
+                    <p>رضا العملاء</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/5</h3>
+                    <p>دعم فني مستمر</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">عن قسم التداول والاستثمارات</h2>
+            <div class="about">
+                <div class="text">
+                    <p>قسم التداول والاستثمارات في NIC يقدّم حلولاً متطورة للمستثمرين الأفراد والمؤسسات. ندمج بين تقنية التنفيذ الفوري، وإدارة المخاطر المحترفة، وتحليلات السوق المستمرة لنمنح عملائنا أفضل فرص النمو.</p>
+                    <ul style="margin-top:12px;list-style:disc;padding-inline-start:20px;color:var(--nic-dark)">
+                        <li>منصة تنفيذ متقدمة مع مراقبة 24/5</li>
+                        <li>أدوات تحليل وتقارير مخصصة</li>
+                        <li>فرق محللين واستراتيجيين محترفين</li>
+                    </ul>
+                </div>
+                <div class="visual">
+                    <div class="box">
+                        <!-- استخدام الشعار المطلوب -->
+                        <img src="https://kuwaittimes.com/uploads/imported_images/uploads/2022/02/nic-logo-pdf13.jpg" alt="NIC" style="max-height:140px;opacity:.95"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">خدمات التداول المتكاملة</h2>
+            <div class="services-grid">
+                <div class="card">
+                    <div class="service-icon">💱</div>
+                    <h3>تداول الفوركس</h3>
+                    <p>تداول أكثر من 60 زوج عملات عالمي مع فروق أسعار تنافسية وتنفيذ فوري. نوفر تحليلات فنية وأساسية يومية مع إشعارات مباشرة لفرص التداول المميزة.</p>
+                    <p style="margin-top: 10px; font-weight: bold;">مميزات إضافية:</p>
+                    <ul style="margin-top: 5px; padding-right: 15px;">
+                        <li>رافعة مالية مرنة تصل إلى 1:400</li>
+                        <li>سبريد منخفض يبدأ من 0.6 نقطة</li>
+                        <li>حسابات تجريبية مجانية</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="service-icon">📈</div>
+                    <h3>تداول الأسهم العالمية</h3>
+                    <p>الوصول المباشر إلى أهم الأسواق العالمية مثل NYSE، NASDAQ، LSE مع تقارير وتحليلات مهنية شاملة. استثمر في أكبر الشركات العالمية بأقل التكاليف.</p>
+                    <p style="margin-top: 10px; font-weight: bold;">مميزات إضافية:</p>
+                    <ul style="margin-top: 5px; padding-right: 15px;">
+                        <li>وصول إلى أكثر من 10,000 سهم عالمي</li>
+                        <li>تحليلات مالية متعمقة للشركات</li>
+                        <li>توصيات استثمارية مبنية على البحث</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="service-icon">🛢️</div>
+                    <h3>تداول السلع</h3>
+                    <p>تداول الذهب، الفضة، النفط، والغاز والمواد الأساسية الأخرى مع إشعارات وتحليلات يومية. احصل على رؤى استثمارية في أسواق السلع العالمية.</p>
+                    <p style="margin-top: 10px; font-weight: bold;">مميزات إضافية:</p>
+                    <ul style="margin-top: 5px; padding-right: 15px;">
+                        <li>تداول العقود الآجلة للسلع</li>
+                        <li>تحليل العوامل المؤثرة على أسعار السلع</li>
+                        <li>استراتيجيات تحوط للمخاطر</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="service-icon">₿</div>
+                    <h3>العملات الرقمية</h3>
+                    <p>تداول البيتكوين، الإيثيريوم والعملات الرقمية الرئيسية الأخرى مع خدمات إدارة متكاملة للمحافظ الرقمية. استفد من تقنيات التداول المتقدمة.</p>
+                    <p style="margin-top: 10px; font-weight: bold;">مميزات إضافية:</p>
+                    <ul style="margin-top: 5px; padding-right: 15px;">
+                        <li>محفظة رقمية آمنة</li>
+                        <li>تحليلات فنية متخصصة للعملات الرقمية</li>
+                        <li>توصيات توقيت دخول وخروج</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why NIC -->
+    <section id="why-us" class="section">
+        <div class="container">
+            <h2 class="section-title">لماذا تختار NIC</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px">
+                <div class="card">
+                    <h3>ترخيص ورقابة</h3>
+                    <p>الالتزام الكامل بالمعايير الرقابية المحلية لضمان سلامة أموال العملاء.</p>
+                </div>
+                <div class="card">
+                    <h3>تنفيذ عالي الأداء</h3>
+                    <p>خوادم تنفيذ متقدمة لضمان سرعة ودقة العمليات.</p>
+                </div>
+                <div class="card">
+                    <h3>دعم فني متعدد اللغات</h3>
+                    <p>فريق دعم متاح على مدار أيام العمل لمساعدة العملاء.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" style="background: #f9f9f9;">
+        <div class="container">
+            <h2 class="section-title">آراء عملائنا</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "بفضل NIC، حققت عوائد استثمارية ممتازة تفوق توقعاتي. فريق الدعم محترف جداً ويقدم استشارات قيمة ساعدتني في اتخاذ قرارات استثمارية مربحة."
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="أحمد السعدون" class="testimonial-img">
+                        <div class="testimonial-info">
+                            <span class="testimonial-name">أحمد السعدون</span>
+                            <span class="testimonial-role">مستثمر منذ 2018</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "الباقة المتوسطة كانت الخيار الأمثل لبداية استثمارية ناجحة. التحليلات المقدمة ساعدتني في اتخاذ قرارات مربحة وفهم السوق بشكل أفضل."
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="فاطمة العلي" class="testimonial-img">
+                        <div class="testimonial-info">
+                            <span class="testimonial-name">فاطمة العلي</span>
+                            <span class="testimonial-role">مستثمرة منذ 2020</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "منصة التداول سهلة الاستخدام ومليئة بالميزات. أنصح الجميع بالتعامل مع NIC للاستثمار في الأسواق المالية. الدعم الفني سريع الاستجابة ومحترف."
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="محمد القبندي" class="testimonial-img">
+                        <div class="testimonial-info">
+                            <span class="testimonial-name">محمد القبندي</span>
+                            <span class="testimonial-role">مستثمر منذ 2019</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages -->
+    <section id="packages" class="section">
+        <div class="container">
+            <h2 class="section-title">باقاتنا الاستثمارية</h2>
+            <p style="text-align: center; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto;">اختر الباقة التي تناسب احتياجاتك الاستثمارية وابدأ رحلتك نحو النجاح المالي مع فريق NIC المحترف</p>
+            
+            <div class="packages-grid">
+                <!-- الباقة الأساسية -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <h4>الباقة الأساسية</h4>
+                        <div class="package-price">$500</div>
+                        <p>مثالية للمبتدئين</p>
+                    </div>
+                    <div class="package-body">
+                        <ul class="package-features">
+                            <li>حساب تداول قياسي</li>
+                            <li>دورات تعليمية شاملة</li>
+                            <li>دعم عبر البريد الإلكتروني</li>
+                            <li>تحليلات سوق أسبوعية</li>
+                            <li>منصة ويب ومحمول</li>
+                        </ul>
+                        <a href="#register" class="package-cta">اختر هذه الباقة</a>
+                    </div>
+                </div>
+
+                <!-- الباقة المتوسطة -->
+                <div class="package-card" style="transform: scale(1.05);">
+                    <div class="package-popular">الأكثر طلباً</div>
+                    <div class="package-header">
+                        <h4>الباقة المتوسطة</h4>
+                        <div class="package-price">$1000</div>
+                        <p>للمستثمرين المتوسطين</p>
+                    </div>
+                    <div class="package-body">
+                        <ul class="package-features">
+                            <li>مزايا تنفيذ مميزة</li>
+                            <li>تحليلات متقدمة يومية</li>
+                            <li>دعم هاتفي مباشر</li>
+                            <li>إشعارات تداول فورية</li>
+                            <li>استراتيجيات تداول مخصصة</li>
+                            <li>ندوات حصرية أسبوعية</li>
+                        </ul>
+                        <a href="#register" class="package-cta">اختر هذه الباقة</a>
+                    </div>
+                </div>
+
+                <!-- الباقة المتقدمة -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <h4>الباقة المتقدمة</h4>
+                        <div class="package-price">$3000</div>
+                        <p>للمستثمرين المحترفين</p>
+                    </div>
+                    <div class="package-body">
+                        <ul class="package-features">
+                            <li>مدير حساب شخصي</li>
+                            <li>تحليلات حصرية متقدمة</li>
+                            <li>أولوية في الدعم 24/5</li>
+                            <li>إدارة محفظة متكاملة</li>
+                            <li>تقارير أداء مفصلة</li>
+                            <li>اجتماعات استشارية شهرية</li>
+                            <li>وصول لصالات التداول الحصرية</li>
+                        </ul>
+                        <a href="#register" class="package-cta">اختر هذه الباقة</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section id="register" class="section">
+        <div class="container">
+            <div class="form-container" role="region" aria-labelledby="reg-title">
+                <h3 id="reg-title" class="form-title">سجل الآن - ابدأ رحلتك الاستثمارية</h3>
+                <p style="text-align: center; margin-bottom: 20px;">املأ النموذج وسيتواصل معك أحد مستشارينا لتخصيص الحل المناسب لك</p>
+                <form id="registration-form">
+                    <div class="form-group">
+                        <label for="name">الاسم الكامل *</label>
+                        <input id="name" class="form-control" type="text" required/>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني *</label>
+                        <input id="email" class="form-control" type="email" required/>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف *</label>
+                        <input id="phone" class="form-control" type="tel" required/>
+                    </div>
+                    <div class="form-group">
+                        <label for="country">الدولة *</label>
+                        <select id="country" class="form-control" required>
+                            <option value="">اختر الدولة</option>
+                            <option value="Kuwait">الكويت</option>
+                            <option value="Saudi Arabia">السعودية</option>
+                            <option value="UAE">الإمارات</option>
+                            <option value="Other">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="profession">المهنة *</label>
+                        <select id="profession" class="form-control" required>
+                            <option value="">اختر المهنة</option>
+                            <option value="employee">موظف</option>
+                            <option value="business_owner">صاحب عمل</option>
+                            <option value="professional">محترف (طبيب، مهندس، محامي)</option>
+                            <option value="investor">مستثمر</option>
+                            <option value="retired">متقاعد</option>
+                            <option value="student">طالب</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="investment">حجم الاستثمار المتوقع *</label>
+                        <select id="investment" class="form-control" required>
+                            <option value="">اختر حجم الاستثمار</option>
+                            <option value="500">$500 - $1,000</option>
+                            <option value="1000">$1,000 - $5,000</option>
+                            <option value="5000">$5,000 - $10,000</option>
+                            <option value="10000">$10,000 - $50,000</option>
+                            <option value="50000">أكثر من $50,000</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="experience">خبرة التداول السابقة</label>
+                        <select id="experience" class="form-control">
+                            <option value="">اختر مستوى الخبرة</option>
+                            <option value="beginner">مبتدئ - لا أملك خبرة سابقة</option>
+                            <option value="intermediate">متوسط - لدي بعض الخبرة</option>
+                            <option value="advanced">متقدم - لدي خبرة واسعة</option>
+                        </select>
+                    </div>
+
+                    <button class="submit" type="submit">أرسل طلبك الآن</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>عن NIC</h4>
+                    <p class="muted">شركة الاستثمارات الوطنية — حلول تداول واستثمار متكاملة.</p>
+                </div>
+                <div>
+                    <h4>خدمات</h4>
+                    <ul style="list-style:none;padding-inline-start:0;">
+                        <li class="muted">تداول الفوركس</li>
+                        <li class="muted">تداول الأسهم</li>
+                        <li class="muted">السلع والعملات الرقمية</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>تواصل</h4>
+                    <p class="muted">هاتف: +965 1234 5678</p>
+                    <p class="muted">البريد: info@nic.com.kw</p>
+                </div>
+            </div>
+
+            <div style="text-align:center;margin-top:22px;color:#9a9a9a;font-size:.95rem">
+                جميع الحقوق محفوظة &copy; <span id="year"></span> شركة الاستثمارات الوطنية
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // تعيين السنة تلقائياً
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // معالجة النموذج: يمكن استبدال مع استدعاء API حقيقي
+        document.getElementById('registration-form').addEventListener('submit', function(e){
+            e.preventDefault();
+            const data = {
+                name: this.querySelector('#name').value.trim(),
+                email: this.querySelector('#email').value.trim(),
+                phone: this.querySelector('#phone').value.trim(),
+                country: this.querySelector('#country').value,
+                profession: this.querySelector('#profession').value,
+                investment: this.querySelector('#investment').value,
+                experience: this.querySelector('#experience').value
+            };
+            console.log('تسجيل جديد:', data);
+            alert('شكراً! تم استلام طلبك، سيتواصل معك أحد ممثلينا خلال 24 ساعة.');
+            this.reset();
+        });
+
+        // إضافة تأثير التمرير السلس للروابط
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
